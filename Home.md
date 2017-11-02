@@ -1,5 +1,8 @@
 Welcome to the pandora-2.0 wiki!
 
+## Docs
+* [Plugins creation](https://github.com/NesCafe62/pandora-2.0/wiki/Plugin-creation)
+
 ## Goals
 
 * Minimalistic, simple to use and at the same time flexible, secure and reliable (tricky combination, i know)
