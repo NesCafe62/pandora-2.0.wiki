@@ -7,7 +7,7 @@ What is plugin? It is pluggable (installable/uninstallable) separate finished pa
 1. Create /apps/app/plugins/products folder
 
 2. Create plugin.products.php in it with following code:
-```
+```php
 <?php namespace apps\app\plugins;
 
 use core\libs\plugin;
@@ -22,7 +22,7 @@ class products extends plugin {
 ```
 
 3. Include usage of plugin test at the beginning of the file apps\app\layouts\main.php like this
-```
+```php
 <?php
 use apps\app\plugins\products;
 
@@ -30,7 +30,7 @@ use apps\app\plugins\products;
 ```
 
 4. Insert this line somewhere in body in apps\app\layouts\main.php
-```
+```php
     <?php products::instance()->test(); ?>
 ```
 
@@ -57,7 +57,7 @@ routes.php
 Note: All these directories are optional. For example: you can use only controllers and views folders, or only views.
 
 2. routes.php with following:
-```
+```php
 <?php
 return [
     'productController' => [
@@ -71,7 +71,7 @@ return [
 ```
 
 3. controllers/product.controller.php:
-```
+```php
 <?php namespace apps\app\plugins\products\controllers
 
 use apps\app\plugins\products\models\product;
@@ -116,7 +116,7 @@ class productController extends controller {
 ```
 
 4. models/product.php:
-```
+```php
 <?php namespace apps\app\plugins\products\models;
 
 use core\libs\model;
@@ -147,7 +147,7 @@ class product extends model {
 ```
 
 5. views/items.php:
-```
+```php
 <div class="products">
     <?php foreach($products as $product): ?>
         <div class="product">
@@ -162,7 +162,7 @@ class product extends model {
 ```
 
 views/item.php:
-```
+```php
 <div class="product-info">
     <button onclick="window.location.href='/products'" class="button button-back">Back</button>
     <div class="description"><?= $product->description ?></div>
@@ -173,7 +173,7 @@ views/item.php:
 ```
 
 views/form.php:
-```
+```php
 <form method="post" action="<?= $app->uri ?>">
 <?php
     $form->input('title', ['label' => 'Title']);
@@ -192,7 +192,7 @@ views/form.php:
 ```
 
 6. To enable those routes to work we need to add plugin in /apps/app/plugins/plugins.php array
-```
+```php
 <?php
 return [
     'books',
