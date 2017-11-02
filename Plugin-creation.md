@@ -47,9 +47,10 @@ Note: You can just copy /apps/app/plugins/books (example plugin) and rename all 
 /models
     product.php
 /views
-    items.php
-    item.php
-    form.php // or you can make separate add.php and update.php
+    /product // by the name of controller
+        items.php
+        item.php
+        form.php // or you can make separate add.php and update.php
 plugin.products.php
 routes.php
 ```
@@ -146,7 +147,7 @@ class product extends model {
 }
 ```
 
-5. views/items.php:
+5. views/product/items.php:
 ```php
 <div class="products">
     <?php foreach($products as $product): ?>
@@ -161,7 +162,7 @@ class product extends model {
 </div>
 ```
 
-views/item.php:
+views/product/item.php:
 ```php
 <div class="product-info">
     <button onclick="window.location.href='/products'" class="button button-back">Back</button>
@@ -172,7 +173,7 @@ views/item.php:
 </div>
 ```
 
-views/form.php:
+views/product/form.php:
 ```php
 <form method="post" action="<?= $app->uri ?>">
 <?php
