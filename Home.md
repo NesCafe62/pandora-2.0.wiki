@@ -14,7 +14,16 @@ Welcome to the pandora-2.0 wiki!
 
 * Multiple applications (directory /apps). Each app has own entry point (index.php)
 
-* Plugins architecture built with MVC-pattern
+* Plugins
+Done:
+- MVC-pattern architecture (optional: you can use them even as utility classes with static functions)
+- routing with reference to corresponding controller functions
+- controllers with route functions that passing parameters to views
+- models that can be two types: database connected (which instances are represent a row in database), and simple data holders (for retrieving data from forms)
+- views with passing parameters from outside (not only controllers can call views)
+
+Need to implement:
+- plugin dependencies, to install them automatically later when install feature will be implemented
 
 * Useful debug console
 Done:
