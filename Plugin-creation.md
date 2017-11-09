@@ -97,7 +97,7 @@ class productController extends controller {
             $this->redirect('/products/'.$product->id);
         }
         $form = new form($product);
-        return $this->render('form', ['form' => $form, 'uri_back' => '/products']);
+        return $this->render('form', ['form' => $form, 'uriBack' => '/products']);
     }
 
     public function routeUpdate($product_id) { // '/products/$product_id/update' uri
@@ -106,7 +106,7 @@ class productController extends controller {
             $this->redirect('/products/'.$product->id);
         }
         $form = new form($product);
-        return $this->render('form', ['form' => $form, 'uri_back' => '/products']);
+        return $this->render('form', ['form' => $form, 'uriBack' => '/products']);
     }
 
     public function routeDelete() { // '/products' uri with post variable 'action' = 'delete'
@@ -187,7 +187,7 @@ views/product/form.php:
     }
 
     $form->buttonSubmit(($form->isUpdate) ? 'Save' : 'Add');
-    $form->buttonLink('Cancel', $uri_back);
+    $form->buttonLink('Cancel', $uriBack);
 ?>
 </form>
 ```
