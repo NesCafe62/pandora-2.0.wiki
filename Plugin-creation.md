@@ -110,7 +110,14 @@ class productController extends controller {
     }
 
     public function routeDelete() { // '/products' uri with post variable 'action' = 'delete'
-        ; // -- need to implement --
+        $book_id = request::post('id');
+        if ($book_id) {
+            $book = book::findOne(['id' => $book_id]);
+            if ($book) {
+                $book->delete();
+            }
+        }
+        $this->redirect('/books');
     }
 
 }
