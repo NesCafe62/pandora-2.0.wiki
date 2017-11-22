@@ -11,7 +11,7 @@ Welcome to the pandora-2.0 wiki!
 
 * Opportunity to customize every behavior, any visuals anything you want (without need for altering source code of core and plugin classes, just extending from them)
 
-* Grow infrastructure of high quality plugins for different application types (from daemon socket services to blogs, forums,  and web stores)
+* Grow infrastructure of high-quality plugins for different application types (from daemon socket services to blogs, forums, and web-stores)
 
 ## Current state
 
@@ -27,29 +27,31 @@ Welcome to the pandora-2.0 wiki!
     + Need to implement:
         - plugin dependencies, to install them automatically later when install feature will be implemented
 
-* Useful debug console  
+* System debug logger for errors, exceptions and other events
     + Done:
-        - console::log() in any place from code and get output
-        - Shows errors, warnings and notices
-        - Saves log messages before redirect and prepend them on page reload (handy feature)
+        - console::log(variable) in any place from code and get output
+        - Shows errors, warnings, notices, database queries, redirects
+        - Saves messages on redirect and prepend them in the current log (handy feature)
+
+* Debug console (debugger core-plugin)
+    + Done:
+        - Styles and javascript for debugger plugin
     + Need to implement:
-        - Filter messages by channels and types
-        - Clear messages log feature
-        - Styles are incomplete, need to recreate like in old version
+        - Filter messages by category
+        - Clear messages log button
         - Formatted output and syntax highlight for nested structures
-        - Log response results from ajax queries which addressing framework API
+        - Append log messages for results of ajax requests in debugger
 
 * Database functionality  
     + Doone features:
         - Multiple connections
         - Supported MySQL, PostgreSQL, SQLite (still need some testing)
-        - Structured queries (nested arrays ): 1. Overriding parameters when calling a query: a few base queries will be enough instead of many variations. 2. Automatic placeholders
+        - Structured queries (nested arrays): 1. Overriding parameters when calling a query: a few base queries will be enough instead of many variations. 2. Automatic placeholders
+        - automatic table and constraints creation (in future planned to compare and alter database scheme with specified in models)
     + Features need to implement:
         - emulate delete with join for PostgreSQL (handy option)
         - unions (need testing)
-        - select inside select
-        - automatic table and constraints creation (in future planned to compare and alter database scheme with specified in models)
-        - ability to insert inline expressions in any part of structured query
+        - inline expressions to any part of structured query (to use nested selects for example)
 
 ## Perspectives
 
